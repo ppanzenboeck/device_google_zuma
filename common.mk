@@ -391,6 +391,10 @@ PRODUCT_PACKAGES += \
 DEVICE_PACKAGE_OVERLAYS += \
     device/google/zuma/overlay-lineage
 
+# Audio effects configuration (the Google audio HAL reads this path when present)
+PRODUCT_COPY_FILES += \
+    device/google/zuma/conf/audio_effects_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects_config.xml
+
 # VINTF
 DEVICE_MANIFEST_FILE += \
     device/google/zuma/vintf/manifest.xml
