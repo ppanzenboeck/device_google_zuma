@@ -383,9 +383,14 @@ PRODUCT_COPY_FILES += \
 # Touch
 include hardware/google/pixel/touch/device.mk
 
-# Debloat unwanted GApps prebuilts
+# Debloat unwanted GApps prebuilts. The shim itself installs into /system/bin,
+# which lineage_husky keeps under the generic_system_google artifact path
+# requirements (PRODUCT_SYSTEM_NAME := generic_system_google), so allow it.
 PRODUCT_PACKAGES += \
     RemovePackages
+
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+    system/bin/RemovePackages
 
 # Device overlays (DerpFest maintainer name etc.)
 DEVICE_PACKAGE_OVERLAYS += \
