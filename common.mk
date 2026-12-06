@@ -383,6 +383,14 @@ PRODUCT_COPY_FILES += \
 # Touch
 include hardware/google/pixel/touch/device.mk
 
+# Debloat unwanted GApps prebuilts
+PRODUCT_PACKAGES += \
+    RemovePackages
+
+# Device overlays (DerpFest maintainer name etc.)
+DEVICE_PACKAGE_OVERLAYS += \
+    device/google/zuma/overlay-lineage
+
 # VINTF
 DEVICE_MANIFEST_FILE += \
     device/google/zuma/vintf/manifest.xml

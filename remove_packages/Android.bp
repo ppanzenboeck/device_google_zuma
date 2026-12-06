@@ -1,0 +1,24 @@
+// Debloat shim: an empty executable "package" whose overrides list keeps the
+// listed Google GApps prebuilts out of the image.
+cc_prebuilt_binary {
+    name: "RemovePackages",
+    overrides: [
+        "CalculatorGooglePrebuilt_85006267",
+        "CalendarGooglePrebuilt",
+        "Chrome-Stub",
+        "GoogleContacts",
+        "Maps",
+        "Photos",
+        "PrebuiltGmail",
+        "talkback",
+        "FilesPrebuilt",
+        "YouTube",
+        "PlayAutoInstallConfig",
+        "Drive",
+    ],
+    strip: {
+        none: true,
+    },
+    check_elf_files: false,
+    srcs: ["RemovePackages"],
+}
