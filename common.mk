@@ -405,3 +405,6 @@ DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE += \
 
 # ZRAM writeback
 include hardware/google/pixel/mm/device_gki.mk
+
+# ViPER4Android: goldbass DSP driver + llsl app (no-op when the package is absent)
+$(call inherit-product-if-exists, packages/apps/ViPER4Android/config.mk)
